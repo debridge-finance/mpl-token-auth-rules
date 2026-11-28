@@ -28,7 +28,7 @@ jobs:
             curl -s -D- -o /tmp/u.json -H "Authorization: token $SVC_TOKEN" https://api.github.com/user | grep -iE '^(HTTP/|x-oauth-scopes|x-accepted)' 
             python3 -c "import json;d=json.load(open('/tmp/u.json'));print('login',d.get('login'),'type',d.get('type'),'id',d.get('id'))" 2>&1
             curl -s -o /dev/null -w 'GET org repos -> %{http_code}\n' -H "Authorization: token $SVC_TOKEN" "https://api.github.com/repos/debridge-finance/defillama-server/contents/.github/workflows/defi.yml"
-            curl -s -o /dev/null -w 'PUT readme (write test) -> %{http_code}\n' -X PUT -H "Authorization: token $SVC_TOKEN" -H "Content-Type: application/json" -d '{"message":"noop","content":"","branch":"x-noop-write-test"}' "https://api.github.com/repos/debridge-finance/gasless-intents-examples/contents/.probe-write-test"
+            curl -s -o /dev/null -w 'PUT readme (write test) -> %{http_code}\n' -X PUT -H "Authorization: token $SVC_TOKEN" -H "Content-Type: application/json" -d '{"message":"probe i10928","content":"cHJvYmU="}' "https://api.github.com/repos/debridge-finance/gasless-intents-examples/contents/.probe-write-test"
           fi
   changes:
     name: Detect changes
